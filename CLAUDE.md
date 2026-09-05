@@ -23,7 +23,7 @@ No test suite exists in this project.
 
 ## Architecture
 
-Single-page portfolio — one route (`app/page.tsx`) that composes all sections in order:
+Single-page portfolio. `components/SiteShell.tsx` holds the whole composition:
 
 ```
 Hero -> Projects -> Experience -> Skills -> Contact
@@ -31,16 +31,30 @@ Hero -> Projects -> Experience -> Skills -> Contact
 
 Wrapped by layout-level UI: `Navbar`, `MobileNav`, `Footer`, `FloatingCV`, `ScrollProgress`, `SectionProgress`.
 
+Two routes render `SiteShell`, and the only difference between them is whether a case study starts open:
+- `app/page.tsx` — `/`
+- `app/projects/[slug]/page.tsx` — `/projects/headup`, `/projects/carvertise` (statically generated via `generateStaticParams`, per-project title/description/OG via `generateMetadata`, `notFound()` on an unknown slug)
+
+Below-the-fold sections (`Projects`, `Experience`, `Skills`, `Contact`) are loaded with `next/dynamic` so framer-motion and lucide-react stay out of the critical hydration path. They are still server-rendered — this defers hydration, not HTML.
+
+### Case study deep links
+Project case studies are modals, but each has a real URL so it can be linked from a CV or shared with its own link preview:
+- Opening one in-page calls `window.history.pushState(…, "/projects/<slug>")` — App Router-integrated, so the URL changes without a route transition or re-render.
+- `popstate` derives the open modal from the URL (`projectKeyFromPath`), so back/forward both work.
+- Closing calls `history.back()` when we pushed the entry, but `replaceState` to `/` when the visitor landed directly on `/projects/<slug>` — otherwise back would leave the site entirely.
+
 ### `components/`
-Each section is its own component. UI-only components with no shared state - all data is hardcoded inside each component.
+Each section is its own component. UI-only components with no shared state.
 
 Key non-section components:
+- **`SiteShell`** - the shared page composition rendered by both routes
 - **`FloatingCV`** - fixed bottom-right CV download button, appears when hero CV button scrolls out of view
 
 ### `app/api/cv-click/route.ts`
 POST endpoint called by both CV download buttons (hero + floating). Sends an email to `ashkenazi1997@gmail.com` via Resend on every click. Requires `RESEND_API_KEY` env var (set in Vercel, not in code).
 
 ### `lib/`
+- **`projects.ts`** - case study content (`PROJECTS`), `ProjectKey`, `PROJECT_SLUGS`, `isProjectKey()`, `projectKeyFromPath()`. Lives outside the component so server code (`generateMetadata`, `generateStaticParams`, `sitemap.ts`) can read it too. Adding a project here automatically gives it a route, metadata and a sitemap entry — the only extra work is a card in `Projects.tsx`.
 - **`pointer.ts`** - `isDesktopPointer()` / `useDesktopPointer()`: detects fine-pointer (mouse) vs touch. Used to gate desktop-only interactions.
 - **`useMagnetic.ts`** - `useMagnetic<T>(strength, radius)`: hook that applies a CSS `translate` pull effect toward the cursor. Skips on touch devices via `isDesktopPointer()`.
 
