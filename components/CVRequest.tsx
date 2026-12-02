@@ -129,7 +129,12 @@ export default function CVRequestModal() {
               {/* honeypot: hidden from people, bots fill it in */}
               <input className="cvr-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-              {status === "error" && <p className="cvr-error" role="alert">{error}</p>}
+              {status === "error" && (
+                <p className="cvr-error" role="alert">
+                  {error}{" "}
+                  <a href="mailto:ashkenazi1997@gmail.com?subject=CV%20request">Email me</a>
+                </p>
+              )}
 
               <button className="btn btn-cv" type="submit" disabled={status === "sending"}>
                 {status === "sending" ? "Sending…" : "Send me the CV"}

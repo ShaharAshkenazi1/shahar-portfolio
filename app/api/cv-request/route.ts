@@ -31,7 +31,8 @@ export async function POST(req: NextRequest) {
   }
 
   if (!process.env.RESEND_API_KEY) {
-    return NextResponse.json({ error: "Not configured" }, { status: 500 });
+    // RESEND_API_KEY is set for Production only, so Vercel previews land here.
+    return NextResponse.json({ error: "Could not send right now - please email me directly." }, { status: 503 });
   }
 
   const meta = visitorMeta(req);
