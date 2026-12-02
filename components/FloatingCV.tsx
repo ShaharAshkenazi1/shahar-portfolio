@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { sendGAEvent } from "@next/third-parties/google";
+import { openCVRequest } from "@/components/CVRequest";
 
 export default function FloatingCV() {
   const [visible, setVisible] = useState(false);
@@ -20,15 +20,11 @@ export default function FloatingCV() {
   }, []);
 
   return (
-    <a
-      href="/Shahar_Ashkenazi_CV.pdf"
-      download="Shahar_Ashkenazi_CV.pdf"
+    <button
+      type="button"
       className={`fab-cv${visible ? " fab-cv--visible" : ""}`}
-      aria-label="Download CV"
-      onClick={() => {
-        sendGAEvent("event", "cv_downloaded", { source: "fab" });
-        fetch("/api/cv-click", { method: "POST" });
-      }}
+      aria-label="Request CV"
+      onClick={() => openCVRequest("fab")}
     >
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path
@@ -40,6 +36,6 @@ export default function FloatingCV() {
         />
       </svg>
       <span>CV</span>
-    </a>
+    </button>
   );
 }

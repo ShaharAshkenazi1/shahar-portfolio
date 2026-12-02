@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import MobileNav from "@/components/MobileNav";
 import FloatingCV from "@/components/FloatingCV";
+import CVRequestModal from "@/components/CVRequest";
 import ScrollProgress from "@/components/ScrollProgress";
 import SectionProgress from "@/components/SectionProgress";
 import type { ProjectKey } from "@/lib/projects";
@@ -39,6 +40,7 @@ export default function SiteShell({
       <Footer />
       <MobileNav />
       <FloatingCV />
+      <CVRequestModal />
     </>
   );
 }
