@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import MobileNav from "@/components/MobileNav";
 import FloatingCV from "@/components/FloatingCV";
 import CVRequestModal from "@/components/CVRequest";
+import VisitTracker from "@/components/VisitTracker";
 import ScrollProgress from "@/components/ScrollProgress";
 import SectionProgress from "@/components/SectionProgress";
 import type { ProjectKey } from "@/lib/projects";
@@ -41,6 +42,7 @@ export default function SiteShell({
       <MobileNav />
       <FloatingCV />
       <CVRequestModal />
+      <VisitTracker />
     </>
   );
 }

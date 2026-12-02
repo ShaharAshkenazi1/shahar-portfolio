@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
+import { getVisitRef } from "@/components/VisitTracker";
 
 /**
  * "Request CV" flow. There is no public CV file: Shahar sends a version
@@ -71,7 +72,7 @@ export default function CVRequestModal() {
       const res = await fetch("/api/cv-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source: sourceRef.current }),
+        body: JSON.stringify({ ...data, source: sourceRef.current, ref: getVisitRef() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -106,41 +107,24 @@ export default function CVRequestModal() {
           <header className="modal-head">
             <div className="label accent">Request CV</div>
             <h2 id="cv-request-title" className="cvr-title">Get my CV</h2>
-            <p className="modal-tagline">
-              Tell me a bit about the role and I&apos;ll send you the version of my CV
-              that fits it - usually within a day.
-            </p>
+            <p className="modal-tagline">Leave your email and I&apos;ll send it over shortly.</p>
           </header>
 
           {status === "sent" ? (
             <div className="cvr-done" role="status">
-              <p><strong>Thanks - request received.</strong></p>
-              <p>I&apos;ll email you my CV shortly.</p>
+              <p><strong>Thanks - got it.</strong></p>
+              <p>I&apos;ll send my CV to your inbox shortly.</p>
               <button type="button" className="btn btn-ghost" onClick={close}>Close</button>
             </div>
           ) : (
             <form className="cvr-form" onSubmit={onSubmit}>
               <label>
-                <span>Name *</span>
+                <span>Name</span>
                 <input ref={firstFieldRef} name="name" required maxLength={100} autoComplete="name" />
               </label>
               <label>
-                <span>Work email *</span>
+                <span>Email</span>
                 <input name="email" type="email" required maxLength={200} autoComplete="email" />
-              </label>
-              <div className="cvr-row">
-                <label>
-                  <span>Company</span>
-                  <input name="company" maxLength={120} autoComplete="organization" />
-                </label>
-                <label>
-                  <span>Role</span>
-                  <input name="role" maxLength={120} placeholder="e.g. Technical Project Manager" />
-                </label>
-              </div>
-              <label>
-                <span>Anything else?</span>
-                <textarea name="message" rows={3} maxLength={1500} />
               </label>
               {/* honeypot: hidden from people, bots fill it in */}
               <input className="cvr-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -148,7 +132,7 @@ export default function CVRequestModal() {
               {status === "error" && <p className="cvr-error" role="alert">{error}</p>}
 
               <button className="btn btn-cv" type="submit" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : "Send request"}
+                {status === "sending" ? "Sending…" : "Send me the CV"}
               </button>
             </form>
           )}

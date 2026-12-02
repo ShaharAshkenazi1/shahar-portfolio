@@ -849,11 +849,8 @@ button.btn, .fab-cv { cursor: pointer; }
   padding: 11px 13px;
   transition: border-color .2s;
 }
-.cvr-form textarea { resize: vertical; }
 .cvr-form input:focus,
 .cvr-form textarea:focus { outline: none; border-color: var(--accent); }
-.cvr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 520px) { .cvr-row { grid-template-columns: 1fr; } }
 .cvr-form .btn-cv { justify-self: start; margin-top: 6px; }
 .cvr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .cvr-error { margin: 0; color: oklch(0.62 0.2 25); font-size: 14px; }
