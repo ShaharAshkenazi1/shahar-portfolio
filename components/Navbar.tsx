@@ -15,6 +15,7 @@ export default function Navbar() {
         <nav className="nav-links" aria-label="Primary">
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
           <a href="#skills">Skills</a>
         </nav>
         <a

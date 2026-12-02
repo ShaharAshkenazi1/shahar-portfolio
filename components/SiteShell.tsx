@@ -10,6 +10,7 @@ import type { ProjectKey } from "@/lib/projects";
 
 const Projects = dynamic(() => import("@/components/Projects"));
 const Experience = dynamic(() => import("@/components/Experience"));
+const Education = dynamic(() => import("@/components/Education"));
 const Skills = dynamic(() => import("@/components/Skills"));
 const Contact = dynamic(() => import("@/components/Contact"));
 
@@ -31,6 +32,7 @@ export default function SiteShell({
         <Hero />
         <Projects initialProject={initialProject} />
         <Experience />
+        <Education />
         <Skills />
         <Contact />
       </main>

@@ -17,6 +17,14 @@ import {
   RefreshCw,
   Send,
   BookOpen,
+  CreditCard,
+  Database,
+  Code,
+  Triangle,
+  Workflow,
+  Rocket,
+  FileText,
+  Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -31,8 +39,8 @@ const categories: {
     items: [
       { label: "Claude Code", Icon: Bot },
       { label: "Cursor",      Icon: MousePointer2 },
-      { label: "Notion",      Icon: Layers },
       { label: "Figma",       Icon: PenTool },
+      { label: "Miro",        Icon: Layers },
     ],
   },
   {
@@ -41,8 +49,14 @@ const categories: {
     items: [
       { label: "REST APIs",           Icon: Globe },
       { label: "System Integrations", Icon: GitMerge },
+      { label: "Payment Integrations", Icon: CreditCard },
+      { label: "SQL",                 Icon: Database },
+      { label: "Python · Java",       Icon: Code },
+      { label: "Supabase",            Icon: Database },
       { label: "Firebase",            Icon: Flame },
-      { label: "Git",                 Icon: GitBranch },
+      { label: "Vercel",              Icon: Triangle },
+      { label: "Git · GitHub",        Icon: GitBranch },
+      { label: "CI/CD · GitHub Actions", Icon: Workflow },
       { label: "Postman",             Icon: Send },
     ],
   },
@@ -50,9 +64,12 @@ const categories: {
     label: "Execution",
     Icon: Target,
     items: [
-      { label: "Jira",           Icon: LayoutDashboard },
-      { label: "Agile Delivery", Icon: RefreshCw },
-      { label: "Confluence",     Icon: BookOpen },
+      { label: "Jira",               Icon: LayoutDashboard },
+      { label: "Agile & Scrum",      Icon: RefreshCw },
+      { label: "Release Management", Icon: Rocket },
+      { label: "Requirements & Specs", Icon: FileText },
+      { label: "Stakeholder Management", Icon: Users },
+      { label: "Confluence",         Icon: BookOpen },
     ],
   },
 ];
@@ -88,7 +105,7 @@ export default function Skills() {
           transition={t}
           viewport={{ once: true, margin: "-80px" }}
         >
-          <div className="label accent">03 / Skills</div>
+          <div className="label accent">04 / Skills</div>
           <h2>Skills &amp; Tools</h2>
         </motion.div>
 

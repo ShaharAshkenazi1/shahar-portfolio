@@ -14,34 +14,34 @@ const LINES: TermLine[] = [
   { segments: ["> loading profile..."], color: "gray", speed: 30 },
   { segments: [""], color: "blank", speed: 0 },
   {
-    segments: ["01  Managing an enterprise platform"],
+    segments: ["01  Delivering a HealthTech SaaS platform"],
     color: "green",
     speed: 12,
   },
   {
-    segments: ["    1 → ", { count: 7, suffix: "", from: 1 }, "  Enterprise Clients"],
+    segments: ["    1 → ", { count: 10, suffix: "", from: 1 }, "  Enterprise Clients"],
     color: "green",
     speed: 12,
   },
   {
-    segments: ["    15 → ", { count: 445, suffix: "+", from: 15 }, "  Active Superusers"],
+    segments: ["    15 → ", { count: 750, suffix: "+", from: 15 }, "  Superusers"],
     color: "green",
     speed: 12,
   },
   {
-    segments: ["    85 → ", { count: 2300, suffix: "+", from: 85 }, "  Active Users"],
+    segments: ["    85 → ", { count: 4000, suffix: "+", from: 85, comma: true }, "  End Users"],
     color: "green",
     speed: 12,
   },
   {
-    segments: ["    400 → ", { count: 1100, suffix: "", from: 400, comma: true }, "  Records Processed Daily"],
+    segments: ["    0 → ", { count: 5, suffix: "", from: 0 }, "  Implementations Live in Production"],
     color: "green",
     speed: 12,
   },
   { segments: [""], color: "blank", speed: 0 },
   {
     segments: [
-      "02  Leading 3 parallel software projects and managing a cross-functional team of 5 developers from planning to production.",
+      "02  Leading delivery with a team of 5 developers across multiple products, with near-weekly production releases and all third-party integrations.",
     ],
     color: "green",
     speed: 12,
@@ -49,7 +49,7 @@ const LINES: TermLine[] = [
   { segments: [""], color: "blank", speed: 0 },
   {
     segments: [
-      "03  Leveraging AI tools such as Claude Code, Cursor, and ChatGPT to accelerate product delivery, technical planning, and software development.",
+      "03  Driving an AI-native development process with Claude Code and Cursor - for the team, for recurring PM work, and for shipping my own products.",
     ],
     color: "green",
     speed: 12,
@@ -207,13 +207,13 @@ export default function Terminal({ onDone }: { onDone?: () => void }) {
 
       <ul className="visually-hidden">
         <li>
-          Managing an enterprise platform: 1 to 7 enterprise clients, 15 to 445+ active superusers, 85 to 2,300+ active users, 400 to 1,100 records processed daily.
+          Delivering a HealthTech SaaS platform: 1 to 10 enterprise clients, 15 to 750+ superusers, 85 to 4,000+ end users, 5 implementations live in production.
         </li>
         <li>
-          Leading 3 parallel software projects and managing a cross-functional team of 5 developers from planning to production.
+          Leading delivery with a team of 5 developers across multiple products, with near-weekly production releases and all third-party integrations.
         </li>
         <li>
-          Leveraging AI tools such as Claude Code, Cursor, and ChatGPT to accelerate product delivery, technical planning, and software development.
+          Driving an AI-native development process with Claude Code and Cursor - for the team, for recurring PM work, and for shipping my own products.
         </li>
       </ul>
     </div>

@@ -31,7 +31,7 @@ export default function Contact() {
           transition={t}
           viewport={{ once: true, margin: "-80px" }}
         >
-          <div className="label accent">04 / Contact</div>
+          <div className="label accent">05 / Contact</div>
           <h2>Get in touch</h2>
         </motion.div>
 
