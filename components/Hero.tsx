@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { sendGAEvent } from "@next/third-parties/google";
 import { useMagnetic } from "@/lib/useMagnetic";
+import { openCVRequest } from "@/components/CVRequest";
 import Terminal from "@/components/Terminal";
 import RoleTypewriter from "@/components/RoleTypewriter";
 import ParticleNetwork from "@/components/ParticleNetwork";
 
 export default function Hero() {
-  const cvRef = useMagnetic<HTMLAnchorElement>();
+  const cvRef = useMagnetic<HTMLButtonElement>();
   const workRef = useMagnetic<HTMLAnchorElement>();
   return (
     <section className="hero" id="hero">
@@ -50,15 +50,11 @@ export default function Hero() {
           <Terminal />
 
           <div className="cta-row">
-            <a
+            <button
               ref={cvRef}
+              type="button"
               className="btn btn-cv magnetic"
-              href="/Shahar_Ashkenazi_CV.pdf"
-              download="Shahar_Ashkenazi_CV.pdf"
-              onClick={() => {
-                sendGAEvent("event", "cv_downloaded");
-                fetch("/api/cv-click", { method: "POST" });
-              }}
+              onClick={() => openCVRequest("hero")}
             >
               <svg
                 className="cv-icon"
@@ -76,8 +72,8 @@ export default function Hero() {
                   strokeLinejoin="round"
                 />
               </svg>
-              Download CV
-            </a>
+              Request CV
+            </button>
             <a ref={workRef} className="btn btn-ghost magnetic" href="#projects">
               View my work <span className="arr">→</span>
             </a>

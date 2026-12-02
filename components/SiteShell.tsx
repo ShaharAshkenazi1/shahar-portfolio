@@ -4,12 +4,15 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import MobileNav from "@/components/MobileNav";
 import FloatingCV from "@/components/FloatingCV";
+import CVRequestModal from "@/components/CVRequest";
+import VisitTracker from "@/components/VisitTracker";
 import ScrollProgress from "@/components/ScrollProgress";
 import SectionProgress from "@/components/SectionProgress";
 import type { ProjectKey } from "@/lib/projects";
 
 const Projects = dynamic(() => import("@/components/Projects"));
 const Experience = dynamic(() => import("@/components/Experience"));
+const Education = dynamic(() => import("@/components/Education"));
 const Skills = dynamic(() => import("@/components/Skills"));
 const Contact = dynamic(() => import("@/components/Contact"));
 
@@ -31,12 +34,15 @@ export default function SiteShell({
         <Hero />
         <Projects initialProject={initialProject} />
         <Experience />
+        <Education />
         <Skills />
         <Contact />
       </main>
       <Footer />
       <MobileNav />
       <FloatingCV />
+      <CVRequestModal />
+      <VisitTracker />
     </>
   );
 }

@@ -18,7 +18,7 @@ const BASE_URL = "https://shahar-ashkenazi.com";
 
 const TITLE = "Shahar Ashkenazi — Technical Project Manager";
 const DESCRIPTION =
-  "Technical Project Manager based in Tel Aviv. Enterprise integrations, operational software, cross-functional delivery.";
+  "Technical Project Manager in Tel Aviv. Delivering an enterprise HealthTech SaaS platform: 10 enterprise clients, 4,000+ users, integrations and near-weekly releases.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

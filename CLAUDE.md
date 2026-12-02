@@ -26,10 +26,12 @@ No test suite exists in this project.
 Single-page portfolio. `components/SiteShell.tsx` holds the whole composition:
 
 ```
-Hero -> Projects -> Experience -> Skills -> Contact
+Hero -> Projects -> Experience -> Education -> Skills -> Contact
 ```
 
-Wrapped by layout-level UI: `Navbar`, `MobileNav`, `Footer`, `FloatingCV`, `ScrollProgress`, `SectionProgress`.
+Wrapped by layout-level UI: `Navbar`, `MobileNav`, `Footer`, `FloatingCV`, `CVRequestModal`, `ScrollProgress`, `SectionProgress`.
+
+**Site content mirrors the master CV** (`Downloads\CV\source\Shahar_Ashkenazi_CV.html`, maintained in the job-search session). When the CV's numbers or bullets change, update `Terminal.tsx` (hero numbers, incl. its visually-hidden copy), `Experience.tsx`, `Education.tsx`, `Skills.tsx` and the meta description in `app/layout.tsx` together. Never name the client company or the health funds; the title stays "Technical Project Manager" (matches LinkedIn).
 
 Two routes render `SiteShell`, and the only difference between them is whether a case study starts open:
 - `app/page.tsx` — `/`
@@ -48,10 +50,14 @@ Each section is its own component. UI-only components with no shared state.
 
 Key non-section components:
 - **`SiteShell`** - the shared page composition rendered by both routes
-- **`FloatingCV`** - fixed bottom-right CV download button, appears when hero CV button scrolls out of view
+- **`FloatingCV`** - fixed bottom-right "CV" button, appears when the hero CV button scrolls out of view
+- **`CVRequest`** - `CVRequestModal` (mounted once in SiteShell) + `openCVRequest(source)`, which both CV buttons call
 
-### `app/api/cv-click/route.ts`
-POST endpoint called by both CV download buttons (hero + floating). Sends an email to `ashkenazi1997@gmail.com` via Resend on every click. Requires `RESEND_API_KEY` env var (set in Vercel, not in code).
+### Request CV (no public CV file)
+Since 2026-12 the site does **not** serve a CV PDF: Shahar sends a CV tailored to each role. Both CV buttons open the Request CV form - deliberately just **name + email** (Shahar's call: it must be very fast; don't add fields), plus a hidden honeypot `website`. It POSTs to `app/api/cv-request/route.ts`, which validates, escapes, and emails Shahar via Resend with `replyTo` set to the requester - so replying sends the tailored CV straight to them. The email also shows the visitor's personal-link code, if any. Origin-checked against the production domain (`lib/serverMeta.ts`); Vercel previews are allowed so the form can be tested there.
+
+### Personal links (visit alerts)
+Each tailored CV links to the site with `?r=<code>` (lowercase `[a-z0-9-]`, max 40); the visible link text stays `shahar-ashkenazi.com`. `components/VisitTracker.tsx` (mounted in SiteShell) reads `r` and POSTs `/api/visit` once per browser session per code; the route emails Shahar "Portfolio opened - <code>" with time, city, device and referrer host. A Gmail search for `"Portfolio opened"` is the full visit log. Link unfurlers don't run JS, so previews never alert; bot user-agents are dropped. The site keeps no list of codes - any valid code works; the code list lives with the CV files. Requires `RESEND_API_KEY` (set in Vercel, not in code). GA events: `cv_request_opened`, `cv_requested` (with `source: hero | fab`).
 
 ### `lib/`
 - **`projects.ts`** - case study content (`PROJECTS`), `ProjectKey`, `PROJECT_SLUGS`, `isProjectKey()`, `projectKeyFromPath()`. Lives outside the component so server code (`generateMetadata`, `generateStaticParams`, `sitemap.ts`) can read it too. Adding a project here automatically gives it a route, metadata and a sitemap entry — the only extra work is a card in `Projects.tsx`.
@@ -67,15 +73,10 @@ All colors and spacing use CSS custom properties (oklch). Key tokens:
 
 Use these tokens in new components; do not hardcode colors.
 
-### CV download tracking
-Both the hero CV button (`components/Hero.tsx`) and the floating button (`components/FloatingCV.tsx`) fire:
-1. A GA event (`cv_downloaded`) via `sendGAEvent`
-2. A POST to `/api/cv-click` which emails the owner via Resend
-
 ## Environment variables
 | Variable | Where | Purpose |
 |----------|-------|---------|
-| `RESEND_API_KEY` | Vercel (sensitive) | Resend email API key for CV download notifications |
+| `RESEND_API_KEY` | Vercel (sensitive) | Resend email API key for Request CV emails |
 
 ## End of every session
 

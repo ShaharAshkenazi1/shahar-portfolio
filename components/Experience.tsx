@@ -47,15 +47,19 @@ export default function Experience() {
                 <h3 className="who">Technical Project Manager</h3>
                 <div className="where">Target Systems · Tel Aviv</div>
                 <p className="gist">
-                  Lead a cross-functional development team end-to-end, owning
-                  the path from spec to production release.
+                  Run delivery for a multi-product digital mental-health SaaS
+                  platform built for a health-tech client - from technical
+                  specification to near-weekly production releases.
                 </p>
                 <ul className="bullets">
-                  <li>Grew the platform&apos;s enterprise client base from 1 to 7, scaling to 445+ active superusers and 2,300+ active users on the system.</li>
-                  <li>Own sprint planning, specs, QA, and release for a team of 5 developers across 3 parallel projects.</li>
-                  <li>Design system integration architecture and API contracts handling 1,100+ records processed daily between internal platforms and third-party vendors.</li>
-                  <li>Drive technical discovery - translating enterprise client requirements into scoped, actionable delivery plans.</li>
-                  <li>Leverage AI tools such as Claude Code, Cursor, and ChatGPT to accelerate product delivery, technical planning, and software development.</li>
+                  <li>Grew the platform from 1 to 10 enterprise SaaS clients, including health funds and public-sector bodies, scaling from 15 to 750+ superusers and from 85 to 4,000+ end users.</li>
+                  <li>Led 5 enterprise client implementations from zero to production, coordinating staging, release timing and client sign-off.</li>
+                  <li>Own a B2C ADHD product built on the platform for end customers: mapped the customer journey, designed the flows in Figma, tested which features fit users&apos; needs, and track every customer through funnel statuses from first contact to payment.</li>
+                  <li>Lead a team of 5 developers across multiple products with a near-weekly production release cadence.</li>
+                  <li>Own all third-party integrations - payment processing, email/SMS messaging, video and CRM - from technical specification through QA and production rollout.</li>
+                  <li>Manage delivery in Jira across internal R&amp;D and the client&apos;s teams, keeping tickets, priorities and status in sync.</li>
+                  <li>Act as the technical focal point between client, customers and R&amp;D, with monthly delivery reports, sprint notes and a shared release timeline.</li>
+                  <li>Drove an AI-native development process: AI-assisted workflows with Claude Code for the team and for recurring PM work, plus a ticket template, release checklists and rollback plans adopted by the team and the client.</li>
                 </ul>
               </div>
             </motion.div>
@@ -90,7 +94,7 @@ export default function Experience() {
               <div className="when">2016 - 2019</div>
               <div>
                 <h3 className="who">Commando Squad Commander</h3>
-                <div className="where">Duvdevan Unit · Israel Defense Forces</div>
+                <div className="where">Duvdevan 217 &amp; Mobility Unit 5515 · Israel Defense Forces</div>
                 <p className="gist">
                   Commanded a 25-soldier squad through complex operational missions -
                   planning under uncertainty, making the call with incomplete

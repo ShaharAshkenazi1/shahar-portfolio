@@ -31,7 +31,7 @@ export default function Contact() {
           transition={t}
           viewport={{ once: true, margin: "-80px" }}
         >
-          <div className="label accent">04 / Contact</div>
+          <div className="label accent">05 / Contact</div>
           <h2>Get in touch</h2>
         </motion.div>
 
@@ -75,7 +75,7 @@ export default function Contact() {
               </a>
               <a
                 className="contact-card"
-                href="https://www.linkedin.com/in/shahar-ashkenazi-pmo"
+                href="https://www.linkedin.com/in/shahar-ashkenazi-pm"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sendGAEvent("event", "linkedin_clicked")}
@@ -89,7 +89,7 @@ export default function Contact() {
                   </svg>
                   LinkedIn
                 </span>
-                <span className="val">shahar-ashkenazi-pmo</span>
+                <span className="val">shahar-ashkenazi-pm</span>
                 <span className="arr">↗</span>
               </a>
               <a className="contact-card" href="tel:+972542156321">
