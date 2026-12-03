@@ -11,9 +11,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Add your CV
+## CV
 
-Drop your CV as `public/cv.pdf`. The "Download CV" button in the hero links to `/cv.pdf`.
+The site serves no public CV file (since 2026-12): both CV buttons open a name + email Request CV form, and Shahar replies with a CV tailored to the role. See `CLAUDE.md` → "Request CV". What's live: [`docs/product.md`](docs/product.md).
 
 ## Deploy to Vercel
 
