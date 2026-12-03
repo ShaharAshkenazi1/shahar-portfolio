@@ -43,7 +43,9 @@ export function visitorMeta(req: NextRequest) {
       return v ?? "";
     }
   };
-  const location = [h("x-vercel-ip-city"), h("x-vercel-ip-country")].filter(Boolean).join(", ") || "Unknown";
+  const city = h("x-vercel-ip-city");
+  const country = h("x-vercel-ip-country");
+  const location = [city, country].filter(Boolean).join(", ") || "Unknown";
   const ua = req.headers.get("user-agent") ?? "";
   const device = /mobile|android|iphone|ipad/i.test(ua) ? "Mobile" : "Desktop";
   const browser =
@@ -52,7 +54,7 @@ export function visitorMeta(req: NextRequest) {
     (/Firefox\//.test(ua) && "Firefox") ||
     (/Safari\//.test(ua) && "Safari") ||
     "Unknown";
-  return { time: `${time} (Israel)`, location, device: `${device} · ${browser}` };
+  return { time: `${time} (Israel)`, location, city, country, device: `${device} · ${browser}` };
 }
 
 /** The monospace key/value email both alerts use. */
