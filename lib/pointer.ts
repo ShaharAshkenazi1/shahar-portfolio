@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const DESKTOP_POINTER = "(any-hover: hover) and (any-pointer: fine)";
 
@@ -12,12 +12,17 @@ export function isDesktopPointer(): boolean {
  * version, without the extra render the React lint rules flag.
  */
 export function useMediaQuery(query: string): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
+  // Stable per query, so re-renders don't drop and re-add the listener.
+  const subscribe = useCallback(
+    (onChange: () => void) => {
       const mq = window.matchMedia(query);
       mq.addEventListener("change", onChange);
       return () => mq.removeEventListener("change", onChange);
     },
+    [query]
+  );
+  return useSyncExternalStore(
+    subscribe,
     () => window.matchMedia(query).matches,
     () => false
   );
