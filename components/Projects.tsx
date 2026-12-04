@@ -22,8 +22,7 @@ const t = { duration: 0.55, ease: "easeOut" as const };
 
 const MAX_TILT = 9;
 
-function useCardTilt() {
-  const ref = useRef<HTMLButtonElement>(null);
+function useCardTilt(ref: React.RefObject<HTMLButtonElement | null>) {
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const gx = useMotionValue(50);
@@ -56,7 +55,7 @@ function useCardTilt() {
     glareOpacity.set(0);
   };
 
-  return { ref, rotateX, rotateY, glareBackground, glareOpacity, onMouseMove, onMouseEnter, onMouseLeave };
+  return { rotateX, rotateY, glareBackground, glareOpacity, onMouseMove, onMouseEnter, onMouseLeave };
 }
 
 function ProjectModal({
@@ -81,9 +80,8 @@ function ProjectModal({
   }, [onClose]);
 
   useEffect(() => {
-    let outerRaf: number;
-    let innerRaf: number;
-    outerRaf = requestAnimationFrame(() => {
+    let innerRaf = 0;
+    const outerRaf = requestAnimationFrame(() => {
       innerRaf = requestAnimationFrame(() => {
         setVisible(true);
         closeButtonRef.current?.focus();
@@ -220,8 +218,10 @@ export default function Projects({
   const gridInView = useInView(gridRef, { once: true, margin: "-100px" });
   const ctaClass = `card-cta-btn magnetic${gridInView ? " cta-pulse-once" : ""}`;
 
-  const tiltA = useCardTilt();
-  const tiltB = useCardTilt();
+  const cardRefA = useRef<HTMLButtonElement>(null);
+  const cardRefB = useRef<HTMLButtonElement>(null);
+  const tiltA = useCardTilt(cardRefA);
+  const tiltB = useCardTilt(cardRefB);
   const ctaRefA = useMagnetic<HTMLSpanElement>(0.3, 50);
   const ctaRefB = useMagnetic<HTMLSpanElement>(0.3, 50);
 
@@ -272,7 +272,7 @@ export default function Projects({
           <div className="work-grid" ref={gridRef}>
 
             <motion.button
-              ref={tiltA.ref}
+              ref={cardRefA}
               className="card card-clickable"
               type="button"
               aria-label="View HeadUp case study"
@@ -317,7 +317,7 @@ export default function Projects({
             </motion.button>
 
             <motion.button
-              ref={tiltB.ref}
+              ref={cardRefB}
               className="card card-clickable"
               type="button"
               aria-label="View Carvertise case study"

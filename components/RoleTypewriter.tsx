@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMediaQuery } from "@/lib/pointer";
 
 const TITLES = [
   "Technical Project Manager",
@@ -16,22 +17,16 @@ const DELETE_SPEED = 28;
 const HOLD_AFTER_TYPE = 1800;
 const HOLD_AFTER_DELETE = 350;
 
-type Phase = "idle" | "typing" | "holding" | "deleting" | "pausing";
+type Phase = "typing" | "holding" | "deleting" | "pausing";
 
 export default function RoleTypewriter() {
-  const [reduced, setReduced] = useState(false);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [titleIndex, setTitleIndex] = useState(0);
   const [charCount, setCharCount] = useState(0);
-  const [phase, setPhase] = useState<Phase>("idle");
+  const [phase, setPhase] = useState<Phase>("typing");
 
   useEffect(() => {
-    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReduced(isReduced);
-    if (!isReduced) setPhase("typing");
-  }, []);
-
-  useEffect(() => {
-    if (phase === "idle" || reduced) return;
+    if (reduced) return;
     const word = TITLES[titleIndex];
 
     if (phase === "typing") {

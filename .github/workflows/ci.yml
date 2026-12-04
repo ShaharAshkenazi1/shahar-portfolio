@@ -17,8 +17,6 @@ jobs:
           node-version: 24 # matches Vercel's runtime
           cache: npm
       - run: npm ci
-      # `npm run lint` is off until the 24 existing react-hooks errors in
-      # Projects.tsx, RoleTypewriter.tsx, SectionProgress.tsx and
-      # lib/pointer.ts are fixed (docs/product.md, Known gaps).
+      - run: npm run lint
       - run: npm test
       - run: npm run build # next build also type-checks
