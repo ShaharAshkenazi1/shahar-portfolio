@@ -10,9 +10,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev      # start dev server (localhost:3000)
 npm run build    # production build
 npm run lint     # ESLint
+npm test         # vitest: lib/*.test.ts (deep links, origin check, ?r= codes, bot UA, HTML escaping)
 ```
 
-No test suite exists in this project.
+## How changes are made
+
+Follows [`docs/sdlc.md`](docs/sdlc.md): intent → spec → plan → code+tests → review → CI → deploy, with
+Shahar's OK at the intent, spec and plan gates. Each feature lives in `docs/features/<date>-<slug>/`;
+production incidents in `docs/incidents/`. [`docs/product.md`](docs/product.md) is the one-page truth of
+what's live — update it when a feature ships. **Every merge to `main` deploys production**, so work goes
+on `feat/<slug>` branches → PR → CI (`.github/workflows/ci.yml`: lint + test + build) green → Shahar merges.
 
 ## Stack
 
@@ -84,8 +91,8 @@ Use these tokens in new components; do not hardcode colors.
 
 Before finishing any session that touched code, do all four — the owner should never need to ask:
 
-1. **Run `npm run lint` and `npm run build`** before pushing. Vercel auto-deploys from `main`, so a broken build must never be pushed.
-2. **Commit and push** whatever is finished. Nothing should be left staged or local-only.
+1. **Run `npm run lint`, `npm test` and `npm run build`** before pushing. Vercel auto-deploys from `main`, so a broken build must never be merged.
+2. **Commit and push** whatever is finished to the feature branch and open/update its PR. Nothing should be left staged or local-only; `docs/product.md` updated if something user-visible shipped.
 3. **Update this file** if something was learned that the next session needs and isn't obvious from the code — a non-obvious gotcha, a new setup step, a pattern to follow or avoid.
 4. **Sync the North AI homepage.** Derive a short, plain-language goal/next-move phrase (project-card length, e.g. "Add North AI to the projects section" — not a paragraph) describing what this session left as the next thing to do. Write it via the Supabase MCP (project id `ogffbptcudyoikmrrukf`):
    ```sql

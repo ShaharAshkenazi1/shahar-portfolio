@@ -1,0 +1,22 @@
+# Runs on every PR and every push to main, so a broken change is caught
+# before it reaches production (a merge to main deploys production).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # matches Vercel's runtime
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build # next build also type-checks
