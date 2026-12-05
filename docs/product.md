@@ -20,11 +20,8 @@ Shahar's public portfolio as a Technical Project Manager: hero numbers, case stu
 Visits in the job-hunter Supabase project (`portfolio_visits`, `portfolio_visit_sessions` view, `record_portfolio_visit` RPC). `RESEND_API_KEY` in Vercel production only.
 
 ## Quality gates
-- CI (`.github/workflows/ci.yml`): vitest (10 tests on `lib/`) + build on every PR. Lint is off in CI for now (see below).
+- CI (`.github/workflows/ci.yml`): lint + vitest (10 tests on `lib/`) + build on every PR.
 - Every change goes through [sdlc.md](sdlc.md); feature history in [features/](features/).
-
-## Known gaps
-- `npm run lint` has 24 existing errors from the newer React rules (refs read during render in `Projects.tsx`, setState inside effects in `RoleTypewriter.tsx`, `SectionProgress.tsx`, `lib/pointer.ts`). Fix in a small PR, then turn the lint step back on in CI.
 
 ## Rules that stay
 - Never name the client company or the health funds; title stays "Technical Project Manager".

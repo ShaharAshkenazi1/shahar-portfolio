@@ -19,7 +19,7 @@ Follows [`docs/sdlc.md`](docs/sdlc.md): intent → spec → plan → code+tests 
 Shahar's OK at the intent, spec and plan gates. Each feature lives in `docs/features/<date>-<slug>/`;
 production incidents in `docs/incidents/`. [`docs/product.md`](docs/product.md) is the one-page truth of
 what's live — update it when a feature ships. **Every merge to `main` deploys production**, so work goes
-on `feat/<slug>` branches → PR → CI (`.github/workflows/ci.yml`: test + build; lint off until its 24 existing errors are fixed) green → Shahar merges.
+on `feat/<slug>` branches → PR → CI (`.github/workflows/ci.yml`: lint + test + build) green → Shahar merges.
 
 ## Stack
 

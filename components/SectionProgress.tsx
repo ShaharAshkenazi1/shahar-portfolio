@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isDesktopPointer } from "@/lib/pointer";
+import { useDesktopPointer } from "@/lib/pointer";
 
 const SECTIONS = [
   { id: "hero", label: "Intro" },
@@ -14,17 +14,15 @@ const SECTIONS = [
 
 export default function SectionProgress() {
   const [active, setActive] = useState(0);
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useDesktopPointer();
 
   useEffect(() => {
-    if (!isDesktopPointer()) return;
+    if (!enabled) return;
 
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(
       (el): el is HTMLElement => !!el
     );
     if (!els.length) return;
-
-    setEnabled(true);
 
     const obs = new IntersectionObserver(
       (entries) => {
@@ -39,7 +37,7 @@ export default function SectionProgress() {
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
 
