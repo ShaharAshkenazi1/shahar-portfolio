@@ -54,6 +54,7 @@ export default function Experience() {
                 <ul className="bullets">
                   <li>Grew the platform from 1 to 10 enterprise SaaS clients, including health funds and public-sector bodies, scaling from 15 to 750+ superusers and from 85 to 4,000+ end users.</li>
                   <li>Led 5 enterprise client implementations from zero to production, coordinating staging, release timing and client sign-off.</li>
+                  <li>Trained client superusers and ran onboarding sessions for new enterprise clients.</li>
                   <li>Own a B2C ADHD product built on the platform for end customers: mapped the customer journey, designed the flows in Figma, tested which features fit users&apos; needs, and track every customer through funnel statuses from first contact to payment.</li>
                   <li>Lead a team of 5 developers across multiple products with a near-weekly production release cadence.</li>
                   <li>Own all third-party integrations - payment processing, email/SMS messaging, video and CRM - from technical specification through QA and production rollout.</li>
