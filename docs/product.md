@@ -13,7 +13,7 @@ Shahar's public portfolio as a Technical Project Manager: hero numbers, case stu
 | Site | Single page: Hero → Projects → Experience → Education → Skills → Contact; mobile nav, scroll progress | early 2026 |
 | Case studies | HeadUp and Carvertise as modals with real URLs `/projects/<slug>` (own metadata, sitemap) | — |
 | Request CV | No public PDF; name + email form (+ honeypot) emails Shahar via Resend with reply-to = requester | PR #5, 2026-12-02 |
-| Visit alerts | `?r=<code>` personal links; `load` + `engaged` signals to job-hunter Supabase RPC, bot/data-center classification, email only for engaged visits | PR #5, PR #6 |
+| Visit alerts | `?r=<code>` personal links; `load` + `engaged` signals to job-hunter Supabase RPC, bot/data-center classification, email only for engaged visits classified as human (scans are recorded, not emailed) | PR #5, PR #6, RPC change 2026-12-12 |
 | Analytics | Vercel Analytics + GA (`cv_request_opened`, `cv_requested`) | — |
 
 ## Data

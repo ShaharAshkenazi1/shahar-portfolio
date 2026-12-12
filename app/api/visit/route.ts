@@ -12,8 +12,9 @@ import { isAllowedOrigin, isBot, REF_RE, tableEmail, visitorMeta } from "@/lib/s
  * `portfolio_visit_sessions` view: kind = received_by_system | brief_open |
  * human_visit.
  *
- * Only `engaged` (a person scrolled/moved/touched after 5s) emails Shahar,
- * at most once per code per 30 minutes; `load` alone never emails.
+ * The RPC decides who gets emailed: only an `engaged` visit (scrolled/moved/
+ * touched after 5s) that is not likely_bot, at most once per code per 30
+ * minutes. `load` alone and scanners never email (recorded only).
  */
 const SUPABASE_URL = "https://muuvwkgskdhxtaxbtdmn.supabase.co";
 // Publishable key: safe in code. It can only call record_portfolio_visit.
