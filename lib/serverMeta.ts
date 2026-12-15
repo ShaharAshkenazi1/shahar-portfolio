@@ -24,6 +24,11 @@ export function isBot(req: NextRequest) {
   return BOT_RE.test(req.headers.get("user-agent") ?? "");
 }
 
+/** Alerts go out only for visitors whose IP is in Israel (Vercel geo header). */
+export function isIsrael(country: string) {
+  return country.trim().toUpperCase() === "IL";
+}
+
 export function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }

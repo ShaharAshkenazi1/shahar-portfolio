@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { NextResponse, NextRequest } from "next/server";
-import { isAllowedOrigin, isBot, REF_RE, tableEmail, visitorMeta } from "@/lib/serverMeta";
+import { isAllowedOrigin, isBot, isIsrael, REF_RE, tableEmail, visitorMeta } from "@/lib/serverMeta";
 
 /**
  * Personal-link visits (`/?r=<company>` in each tailored CV).
@@ -13,7 +13,9 @@ import { isAllowedOrigin, isBot, REF_RE, tableEmail, visitorMeta } from "@/lib/s
  * human_visit.
  *
  * Only `engaged` (a person scrolled/moved/touched after 5s) emails Shahar,
- * at most once per code per 30 minutes; `load` alone never emails.
+ * at most once per code per 30 minutes; `load` alone never emails. Emails go
+ * only for visitors in Israel and not flagged as automated (Shahar's rule,
+ * 2026-12-15); everything is still recorded in the DB.
  */
 const SUPABASE_URL = "https://muuvwkgskdhxtaxbtdmn.supabase.co";
 // Publishable key: safe in code. It can only call record_portfolio_visit.
@@ -77,18 +79,19 @@ export async function POST(req: NextRequest) {
 
   // `load` is a record only. If the DB was unreachable, still email an
   // `engaged` visit (losing the 30-minute dedupe is better than losing it).
-  const shouldEmail = stage === "engaged" && (recorded ? recorded.email === true : true);
+  const shouldEmail =
+    stage === "engaged" &&
+    (recorded ? recorded.email === true : true) &&
+    isIsrael(meta.country) &&
+    recorded?.likely_bot !== true;
   if (!shouldEmail) return NextResponse.json({ ok: true });
 
   if (!process.env.RESEND_API_KEY) {
     return NextResponse.json({ error: "Not configured" }, { status: 503 });
   }
 
-  const flags = [
-    meta.country && meta.country !== "IL" ? "🌍 outside Israel" : "",
-    recorded?.likely_bot ? "⚠️ data center / automated?" : "",
-  ].filter(Boolean);
-  const verdict = recorded?.likely_bot ? "Check: may be automated" : "Likely human";
+  const flags: string[] = [];
+  const verdict = "Likely human";
 
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
