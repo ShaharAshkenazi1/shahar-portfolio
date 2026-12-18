@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { NextResponse, NextRequest } from "next/server";
-import { isAllowedOrigin, REF_RE, tableEmail, visitorMeta } from "@/lib/serverMeta";
+import { isAllowedOrigin, isIsrael, REF_RE, tableEmail, visitorMeta } from "@/lib/serverMeta";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -36,6 +36,10 @@ export async function POST(req: NextRequest) {
   }
 
   const meta = visitorMeta(req);
+  // Shahar only wants alerts for people in Israel; others get the normal
+  // "sent" response but no email.
+  if (!isIsrael(meta.country)) return NextResponse.json({ ok: true });
+
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
     from: "Portfolio <onboarding@resend.dev>",
