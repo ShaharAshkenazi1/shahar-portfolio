@@ -12,10 +12,11 @@ import { isAllowedOrigin, isBot, isIsrael, REF_RE, tableEmail, visitorMeta } fro
  * `portfolio_visit_sessions` view: kind = received_by_system | brief_open |
  * human_visit.
  *
- * Only `engaged` (a person scrolled/moved/touched after 5s) emails Shahar,
- * at most once per code per 30 minutes; `load` alone never emails. Emails go
- * only for visitors in Israel and not flagged as automated (Shahar's rule,
- * 2026-12-15); everything is still recorded in the DB.
+ * The RPC decides who is emailed: only an `engaged` visit (scrolled/moved/
+ * touched after 5s) that is not likely_bot, at most once per code per 30
+ * minutes. On top of that this route emails only visitors in Israel (Shahar's
+ * rule, 2026-12-15, PR #11). `load` alone and scanners never email; everything
+ * is still recorded in the DB.
  */
 const SUPABASE_URL = "https://muuvwkgskdhxtaxbtdmn.supabase.co";
 // Publishable key: safe in code. It can only call record_portfolio_visit.
