@@ -29,7 +29,7 @@ const LINES: TermLine[] = [
     speed: 12,
   },
   {
-    segments: ["    85 → ", { count: 4000, suffix: "+", from: 85, comma: true }, "  End Users"],
+    segments: ["    85 → ", { count: 9000, suffix: "+", from: 85, comma: true }, "  End Users"],
     color: "green",
     speed: 12,
   },
@@ -207,7 +207,7 @@ export default function Terminal({ onDone }: { onDone?: () => void }) {
 
       <ul className="visually-hidden">
         <li>
-          Delivering a HealthTech SaaS platform: 1 to 10 enterprise clients, 15 to 750+ superusers, 85 to 4,000+ end users, 5 implementations live in production.
+          Delivering a HealthTech SaaS platform: 1 to 10 enterprise clients, 15 to 750+ superusers, 85 to 9,000+ end users, 5 implementations live in production.
         </li>
         <li>
           Leading delivery with a team of 5 developers across multiple products, with near-weekly production releases and all third-party integrations.
